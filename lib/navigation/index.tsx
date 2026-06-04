@@ -1,4 +1,4 @@
-import { DarkTheme, DefaultTheme, NavigationContainer } from "@react-navigation/native";
+import { createStaticNavigation, DarkTheme, DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator, type NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { GameScreen, HomeScreen } from "./screens";
 import { useTheme } from "@hooks/useTheme";
@@ -13,7 +13,22 @@ export type RootStackParamList = {
 
 export type RootStackNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
-const RootStack = createNativeStackNavigator<RootStackParamList>();
+const RootStack = createNativeStackNavigator({
+  initialRouteName: 'Home',
+  screenOptions: {
+    headerShown: false,
+  },
+  screens: {
+    Home: {
+      screen: HomeScreen,
+    },
+    Game: {
+      screen: GameScreen,
+    },
+  }
+});
+
+const StaticNavigation = createStaticNavigation(RootStack);
 
 export function NavigationRoot() {
   const theme = useTheme();
@@ -23,12 +38,7 @@ export function NavigationRoot() {
   }, [theme]);
 
   return (
-    <NavigationContainer theme={reactNavigationTheme}>
-      <RootStack.Navigator screenOptions={{ headerShown: false }}>
-        <RootStack.Screen name='Home' component={HomeScreen} />
-        <RootStack.Screen name='Game' component={GameScreen} />
-      </RootStack.Navigator>
-    </NavigationContainer>
+    <StaticNavigation theme={reactNavigationTheme} />
   );
 }
 
